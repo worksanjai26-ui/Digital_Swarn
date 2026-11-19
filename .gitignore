@@ -26,3 +26,5 @@ Desktop.ini
 # Vercel build output (sim/dashboard/app/vercel.json)
 sim/dashboard/app/dist/
 *.timestamp-*.mjs
+# AI tooling (local only)
+.claude/
