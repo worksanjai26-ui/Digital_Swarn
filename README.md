@@ -1,18 +1,42 @@
-# ResQMesh
+<h1 align="center">ResQMesh</h1>
 
-### A decentralised drone swarm that finds people after a landslide and keeps the rescue camp connected
+<p align="center">
+  <b>A decentralised drone swarm that finds people after a landslide and keeps the rescue camp connected</b>
+</p>
 
-**Team Apex · Hack-Orbital 2026 (Conscientia, IIST Thiruvananthapuram) · Problem statement S.3: Decentralized Drone
-Swarm for Post-Disaster Search & Rescue and Ad-Hoc Mesh Relays**
+<p align="center">
+  Team Apex · Hack-Orbital 2026 (Conscientia, IIST Thiruvananthapuram) · Problem statement S.3: Decentralized Drone
+  Swarm for Post-Disaster Search &amp; Rescue and Ad-Hoc Mesh Relays
+</p>
 
-**Live mission control:** [drone-swarm-s3.vercel.app](https://drone-swarm-s3.vercel.app) (watch a recorded mission
-in the browser, no install needed)
+<p align="center">
+  <a href="https://drone-swarm-s3.vercel.app"><img src="https://img.shields.io/badge/Live_demo-drone--swarm--s3.vercel.app-70a5fd?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1b27" alt="Live demo"></a>
+</p>
 
-![The rescue camp at Chooralmala in the simulation](sim/docs/screens/gazebo_rescue_camp.jpg)
+<p align="center">
+  <img src="https://img.shields.io/badge/ROS_2-Jazzy-70a5fd?style=for-the-badge&logo=ros&logoColor=white&labelColor=1a1b27" alt="ROS 2 Jazzy">
+  <img src="https://img.shields.io/badge/Gazebo-Harmonic-bf91f3?style=for-the-badge&labelColor=1a1b27" alt="Gazebo Harmonic">
+  <img src="https://img.shields.io/badge/PX4-SITL-70a5fd?style=for-the-badge&labelColor=1a1b27" alt="PX4 SITL">
+  <img src="https://img.shields.io/badge/Python-3-bf91f3?style=for-the-badge&logo=python&logoColor=white&labelColor=1a1b27" alt="Python">
+  <img src="https://img.shields.io/badge/React-18-70a5fd?style=for-the-badge&logo=react&logoColor=white&labelColor=1a1b27" alt="React 18">
+  <img src="https://img.shields.io/badge/Three.js-r169-bf91f3?style=for-the-badge&logo=threedotjs&logoColor=white&labelColor=1a1b27" alt="Three.js">
+  <img src="https://img.shields.io/badge/TypeScript-5-70a5fd?style=for-the-badge&logo=typescript&logoColor=white&labelColor=1a1b27" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Vite-5-bf91f3?style=for-the-badge&logo=vite&logoColor=white&labelColor=1a1b27" alt="Vite">
+</p>
+
+<p align="center">
+  <b>Live mission control:</b> <a href="https://drone-swarm-s3.vercel.app">drone-swarm-s3.vercel.app</a>
+  (watch a recorded mission in the browser, no install needed)
+</p>
+
+<p align="center">
+  <img src="sim/docs/screens/gazebo_rescue_camp.jpg" alt="The rescue camp at Chooralmala in the simulation" width="860">
+</p>
+
 
 ---
 
-## Contents
+## Table of Contents
 1. [The problem](#1-the-problem)
 2. [Our solution](#2-our-solution)
 3. [The swarm](#3-the-swarm)
@@ -26,6 +50,7 @@ in the browser, no install needed)
 11. [Repository map](#11-repository-map)
 12. [Running it yourself](#12-running-it-yourself)
 13. [Roadmap](#13-roadmap)
+14. [Author](#author)
 
 ---
 
@@ -234,6 +259,13 @@ cd sim/dashboard && python -m http.server 8080
 
 then open http://localhost:8080/story.html.
 
+**Work on the mission-control source** (React + Vite, in [`sim/dashboard/app`](sim/dashboard/app)):
+
+```bash
+npm --prefix sim/dashboard/app install
+npm --prefix sim/dashboard/app run dev
+```
+
 **Run the full simulation** (Windows 11 with WSL Ubuntu 24.04 and an NVIDIA GPU): install with the scripts in
 [`sim/setup/`](sim/setup), then from `sim/`:
 
@@ -262,6 +294,10 @@ cd sim/ros2_ws/src/resqmesh_mission && python test/test_triangulate.py && python
 - Test the mesh on real radios in hilly terrain.
 - Scale beyond one sector and to other disasters: floods, earthquakes, collapsed buildings.
 
+## Author
+
+Repository maintained by **Aadithya G** - [@aadithya5675-collab](https://github.com/aadithya5675-collab)
+
 ---
 
-Team Apex · Hack-Orbital 2026
+<p align="center">Team Apex · Hack-Orbital 2026</p>
