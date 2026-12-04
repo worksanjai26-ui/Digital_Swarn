@@ -1,4 +1,4 @@
-import{r as ye,i as av,j as Ln,L as Sx}from"./story-CD15z5HX.js";/**
+import{r as ye,i as av,j as Ln,L as Sx}from"./story-fhjrWZhm.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT

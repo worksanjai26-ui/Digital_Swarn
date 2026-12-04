@@ -54,7 +54,7 @@ export default function Landing() {
       <Workflow />
       <SeeItRun />
       <footer className="relative z-10 mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-6 pb-10 text-xs text-faint lg:px-10">
-        <span>ResQMesh · Team Apex · Hack-Orbital 2026 · PS S.3</span>
+        <span>ResQMesh · ProximaDynamics</span>
         <a href={REPO_URL} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-fg"><Github size={13} />source code</a>
       </footer>
       {explode && <Suspense fallback={null}><Explode key={explode} role={explode} onClose={() => setExplode(null)} /></Suspense>}
