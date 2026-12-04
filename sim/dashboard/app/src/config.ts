@@ -1,4 +1,4 @@
-export const REPO_URL = 'https://github.com/<user>/<repo>';
+export const REPO_URL = 'https://github.com/worksanjai26-ui/Digital_Swarn';
 export const AGENT_URL = 'http://127.0.0.1:8765';
 export const BEST_REPLAY = 'mission_demo.jsonl';
 export const FALLBACK_REPLAY = 'mission_demo.jsonl';

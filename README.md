@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://drone-swarm-s3.vercel.app"><img src="https://img.shields.io/badge/Live_demo-drone--swarm--s3.vercel.app-70a5fd?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1b27" alt="Live demo"></a>
+  <a href="https://proximadynamics-resqmesh.vercel.app"><img src="https://img.shields.io/badge/Live_demo-proximadynamics--resqmesh.vercel.app-70a5fd?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1b27" alt="Live demo"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <b>Live mission control:</b> <a href="https://drone-swarm-s3.vercel.app">drone-swarm-s3.vercel.app</a>
+  <b>Live mission control:</b> <a href="https://proximadynamics-resqmesh.vercel.app">proximadynamics-resqmesh.vercel.app</a>
   (watch a recorded mission in the browser, no install needed)
 </p>
 
@@ -181,7 +181,7 @@ The Phase 2 build is a full simulation of the Mundakkai–Chooralmala landslide 
 
 ## 7. Mission control website
 
-The camp's view of the mission, at [drone-swarm-s3.vercel.app](https://drone-swarm-s3.vercel.app):
+The camp's view of the mission, at [proximadynamics-resqmesh.vercel.app](https://proximadynamics-resqmesh.vercel.app):
 
 - **Story page:** the problem, the swarm in 3D (double-click a drone to see it exploded into its parts), the
   workflow, and short clips of key moments from the simulation.
@@ -249,7 +249,7 @@ These numbers come from one recorded run. The sixth person was not found in that
 
 ## 12. Running it yourself
 
-**Watch a recorded mission (any computer):** open [drone-swarm-s3.vercel.app](https://drone-swarm-s3.vercel.app), or
+**Watch a recorded mission (any computer):** open [proximadynamics-resqmesh.vercel.app](https://proximadynamics-resqmesh.vercel.app), or
 serve the site locally:
 
 ```bash
