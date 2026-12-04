@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Stop the story and everything it started.
-for pat in "tools/run_story.sh" "record_dashboard.py"; do
+for pat in "tools/autorun.sh" "tools/run_story.sh" "record_dashboard.py"; do
   for p in $(pgrep -f "$pat"); do [ "$p" != "$$" ] && [ "$p" != "$PPID" ] && kill $p 2>/dev/null; done
 done
 rm -f "$HOME/resqmesh/run/ready"

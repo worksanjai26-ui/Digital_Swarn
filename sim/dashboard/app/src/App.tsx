@@ -12,7 +12,8 @@ import Landing from './views/Landing';
 const Twin = lazy(() => import('./views/Twin'));
 const Mesh = lazy(() => import('./views/Mesh'));
 const Report = lazy(() => import('./views/Report'));
-const RUN_VIEWS = { twin: Twin, mesh: Mesh, report: Report };
+const AutoRun = lazy(() => import('./views/AutoRun'));
+const RUN_VIEWS = { twin: Twin, mesh: Mesh, report: Report, run: AutoRun };
 
 function ModeChip() {
   useEngine('mode', 'story', 'clock');

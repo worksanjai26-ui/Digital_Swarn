@@ -136,6 +136,15 @@ class Brain(Node):
             self.plan.add_drone(d, 'scout')
             self.event('INFO', '%s (reserve from the camp) is on the mesh and joins the search.' % d)
             self.dispatch('%s joined' % d)
+            if d in self.requested and not self.plan.owned(d) and self.phase == 'SEARCH':
+                # a reserve called in for a lost Scout always takes over part of the leftover sweep, even from the pad
+                r = self.plan.steal(d, self.positions(), any_distance=True)
+                if r:
+                    v, nt = r
+                    self.event('INFO', '%s takes the far half of %s from %s (legs %d-%d) in place of the lost Scout.'
+                               % (d, v.root, v.owner, nt.start, nt.end - 1))
+                    self.send_path(v.owner, v, quiet=True)
+                    self.send_path(d, nt)
         if s['state'] == 'CRASHED':
             self.crashed.add(d)
             self.lose(d, s.get('why') or 'crash reported')

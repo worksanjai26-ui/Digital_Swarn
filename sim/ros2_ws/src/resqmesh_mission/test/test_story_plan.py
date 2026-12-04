@@ -98,6 +98,25 @@ def test_work_stealing_splits_on_a_pass_and_coverage_stays_exact():
     assert p.steal('s1', {}) is None                # nothing left to share
 
 
+def test_far_away_reserve_steals_only_when_distance_is_waived():
+    p = TaskPlan()
+    path = [(x * 10.0, y, 18) for x in range(10) for y in (0, 100)]
+    p.add_task('Z', 'scout', path, needs_map=True)
+    p.add_drone('s1', 'scout')
+    p.assign({'s1': (0, 0)}, lambda r: True)
+    p.owned('s1').released = True
+    p.progress('s1', 2)
+    p.add_drone('s3', 'scout')
+    far = {'s3': (5000, 5000)}
+    assert p.steal('s3', far) is None                 # too far to be worth the flight
+    v, nt = p.steal('s3', far, any_distance=True)      # a replacement reserve takes the far half anyway
+    assert nt.owner == 's3' and v.owner == 's1' and v.end == nt.start
+    nt.released = True
+    p.progress('s1', v.end)
+    p.progress('s3', nt.end)
+    assert p.finished() and abs(p.coverage() - 1.0) < 1e-9
+
+
 def test_finishes_and_coverage_counts_each_root_once():
     p = make()
     ready = {'Z1', 'Z2'}

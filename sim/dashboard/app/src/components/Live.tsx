@@ -6,9 +6,10 @@ import { E } from '../lib/engine';
 import { useEngine, useUI } from '../lib/store';
 import { Button, cn } from './ui';
 
-interface Status { ok: boolean; wsl?: boolean; sim_ready?: boolean; running?: boolean; swarm_ready?: boolean; phase?: string | null }
+export interface AutoRunState { stage: string; text: string; t: number; started: number; active: boolean }
+export interface Status { ok: boolean; wsl?: boolean; sim_ready?: boolean; running?: boolean; swarm_ready?: boolean; phase?: string | null; autorun?: AutoRunState | null }
 
-async function call(path: string, method = 'GET', body?: unknown, ms = 2500): Promise<Status | null> {
+export async function call(path: string, method = 'GET', body?: unknown, ms = 2500): Promise<Status | null> {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
   try {
     const r = await fetch(AGENT_URL + path, { method, signal: ctl.signal, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });

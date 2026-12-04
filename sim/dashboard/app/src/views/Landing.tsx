@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'motion/react';
-import { Radio, Film, ChevronDown, Github, BellRing, ScanLine, Radar, Thermometer, Crosshair, Route } from 'lucide-react';
+import { Radio, Film, ChevronDown, Github, BellRing, ScanLine, Radar, Thermometer, Crosshair, Route, Play } from 'lucide-react';
 import { E } from '../lib/engine';
 import { useEngine, useUI, reducedMotion } from '../lib/store';
 import { corridorEdges } from '../lib/geo';
@@ -499,13 +499,24 @@ function FlowArt({ step }: { step: number }) {
 }
 
 function SeeItRun() {
-  const setLive = useUI(s => s.setLive);
+  const setLive = useUI(s => s.setLive), go = useUI(s => s.go);
   const [busy, setBusy] = useState(false);
   return (
     <section className="relative z-10 mx-auto max-w-[1400px] px-6 pt-10 pb-20 lg:px-10">
       <div className="eyebrow">See it run</div>
       <h3 className="mt-3 text-[clamp(28px,3.4vw,44px)] font-semibold tracking-tight text-hi">Watch the swarm work.</h3>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <button onClick={() => go('run')} className="glass group relative overflow-hidden flex flex-col items-start gap-4 p-7 text-left transition-all duration-300 hover:border-cand/30 hover:bg-white/[.06] hover:shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+          <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cand/60 via-cand/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-cand/10 text-cand border border-cand/20"><Play size={22} /></span>
+          <span>
+            <span className="block text-xl font-semibold text-hi">Run the simulation</span>
+            <span className="mt-1.5 block text-[14px] leading-relaxed text-muted">One click runs the whole mission on this laptop: landslide, a Scout lost, a reserve deployed, every drone home, then it shuts itself down.</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-cand group-hover:underline">
+            run it <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </span>
+        </button>
         <button onClick={() => setLive(true)} className="glass group relative overflow-hidden flex flex-col items-start gap-4 p-7 text-left transition-all duration-300 hover:border-alive/30 hover:bg-white/[.06] hover:shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
           <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-alive/60 via-alive/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-alive/10 text-alive border border-alive/20 shadow-[0_0_15px_rgba(74,222,128,0.15)]"><Radio size={22} /></span>

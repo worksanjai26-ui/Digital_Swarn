@@ -13,11 +13,12 @@ export function useEngine(...keys: string[]) {
   return useSyncExternalStore(sub, () => keys.map(k => E.ver[k] || 0).join('.'));
 }
 
-export type View = 'home' | 'twin' | 'mesh' | 'report';
+export type View = 'home' | 'twin' | 'mesh' | 'report' | 'run';
 export const VIEWS: { id: Exclude<View, 'home'>; label: string; key: string }[] = [
-  { id: 'twin', label: 'Digital twin', key: '1' }, { id: 'mesh', label: 'Mesh', key: '2' }, { id: 'report', label: 'Report', key: '3' }
+  { id: 'twin', label: 'Digital twin', key: '1' }, { id: 'mesh', label: 'Mesh', key: '2' }, { id: 'report', label: 'Report', key: '3' },
+  { id: 'run', label: 'Run the simulation', key: '4' }
 ];
-const ALL: View[] = ['home', 'twin', 'mesh', 'report'];
+const ALL: View[] = ['home', 'twin', 'mesh', 'report', 'run'];
 const fromHash = (): View => { const v = location.hash.slice(1) as View; return ALL.includes(v) ? v : 'home'; };
 
 interface Toast { id: number; text: string; ok: boolean }

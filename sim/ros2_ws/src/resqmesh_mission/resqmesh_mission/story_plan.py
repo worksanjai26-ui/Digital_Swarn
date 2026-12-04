@@ -137,7 +137,7 @@ class TaskPlan:
             self.version += 1
         return new
 
-    def steal(self, drone, positions):
+    def steal(self, drone, positions, any_distance=False):
         """Idle `drone` takes the far half of the busiest released same-role task."""
         if drone not in self.alive or self.owned(drone):
             return None
@@ -153,7 +153,7 @@ class TaskPlan:
         if m >= v.end or m <= v.done:
             return None
         work = sum(math.dist(v.path[i][:2], v.path[i + 1][:2]) for i in range(m, v.end - 1))
-        if math.hypot(v.path[m][0] - px, v.path[m][1] - py) > work:
+        if not any_distance and math.hypot(v.path[m][0] - px, v.path[m][1] - py) > work:
             return None
         nt = Task(self._new_id(v.root), v.root, v.role, v.path, v.needs_map, start=m, done=m, end=v.end, geom=v.geom,
                   status='ASSIGNED', owner=drone)
