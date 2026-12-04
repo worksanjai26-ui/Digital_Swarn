@@ -20,6 +20,7 @@ wait_for() {  # wait_for <text in the planner log> <timeout s>
 }
 cam() { python3 "$SIM/tools/camera.py" "$@" >/dev/null 2>&1; }
 finish() {
+  [ -n "$LANDCAM" ] && kill "$LANDCAM" 2>/dev/null
   say stopping "Shutting the simulation down"
   bash "$SIM/tools/kill_all.sh" >/dev/null 2>&1
   say "$1" "$2"
@@ -57,10 +58,12 @@ wait_for "reserve from the camp) is on the mesh" 300 && {
 
 wait_for "Search complete" 1800 || finish failed "The search did not finish within 30 minutes"
 say returning "Search complete: every drone is flying back to the camp"
-cam follow resqmesh_relay_7 -45 -45 25
+python3 "$SIM/tools/camera.py" landing >/dev/null 2>&1 &   # trail the swarm home, then the pads close-up
+LANDCAM=$!
 wait_for "Mission complete" 600 || finish failed "Not every drone landed within 10 minutes"
 
 say complete "All drones landed at the camp. Mission complete"
-cam camp
+kill "$LANDCAM" 2>/dev/null; LANDCAM=
+cam pads
 sleep 30
 finish done "Mission complete. The simulation has shut itself down"

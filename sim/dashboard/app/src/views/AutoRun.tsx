@@ -13,7 +13,7 @@ const STEPS: [string, string][] = [
   ['scout_hit', 'scout_1 is hit and goes down'],
   ['reserve_called', 'The planner calls a reserve Scout from the camp'],
   ['reserve_flying', 'The reserve flies out and takes over the search'],
-  ['returning', 'Search complete: every drone flies home'],
+  ['returning', 'Search complete: the camera follows the swarm home and onto its pads'],
   ['complete', 'All drones landed: mission complete'],
   ['done', 'The simulation shuts itself down'],
 ];

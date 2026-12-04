@@ -4,10 +4,13 @@
   camera.py follow <model> [dx dy dz]    chase a drone from an offset (m, world frame)
   camera.py look <x> <y> <dist> <heading_deg> <elev_deg>   look at a ground point from a distance
   camera.py camp                         the rescue camp from above
+  camera.py landing                      trail the swarm home, then watch it touch down on the pads (runs until killed)
+  camera.py pads                         close-up of the landing pads
 """
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import time
@@ -63,6 +66,61 @@ def camp():
     look(0.0, 0.0, 140.0, 95.0, 35.0)
 
 
+PADS = INFO['pads']
+PAD_X = sum(p[0] for p in PADS.values()) / len(PADS)
+PAD_Y = sum(p[1] for p in PADS.values()) / len(PADS)
+
+
+def drone_poses():
+    """{model: (x, y, z)} for every drone in the world, from one message of the pose topic."""
+    r = subprocess.run(['gz', 'topic', '-e', '-n', '1', '-t', '/world/%s/dynamic_pose/info' % WORLD],
+                       capture_output=True, text=True, timeout=15)
+    out, name, xyz = {}, None, {}
+    for ln in r.stdout.splitlines():
+        ln = ln.strip()
+        if ln.startswith('name:'):
+            n = ln.split('"')[1] if '"' in ln else ''
+            name = n if re.fullmatch(r'resqmesh_(scout|mapper|relay)_\d+', n) else None
+            xyz = {}
+        elif name and ln[:2] in ('x:', 'y:', 'z:') and name not in out:
+            xyz[ln[0]] = float(ln[2:])
+            if len(xyz) == 3:            # the first x/y/z after the name is the position
+                out[name] = (xyz['x'], xyz['y'], xyz['z'])
+    return out
+
+
+def pads(heading=None):
+    unfollow()
+    look(PAD_X, PAD_Y, 75.0, 90.0 if heading is None else heading, 28.0)
+
+
+def landing():
+    """Trail the swarm on its way home, then hold a close-up of the pads while the drones touch down."""
+    unfollow()
+    close = False
+    heading = None
+    while True:
+        try:
+            poses = drone_poses()
+        except subprocess.TimeoutExpired:
+            continue
+        flying = [(x, y) for x, y, z in poses.values() if z - ground(x, y) > 4.0]
+        if flying:
+            cx, cy = sum(p[0] for p in flying) / len(flying), sum(p[1] for p in flying) / len(flying)
+            far = max(math.hypot(x - PAD_X, y - PAD_Y) for x, y in flying)
+            # look from behind the swarm towards the camp, so the drones fly away from us onto their pads
+            heading = math.degrees(math.atan2(PAD_Y - cy, PAD_X - cx)) if math.hypot(PAD_X - cx, PAD_Y - cy) > 20 else heading
+            if far < 110:                    # everyone is over the camp: the touchdown close-up
+                if not close:
+                    close = True
+                    pads(heading)
+            elif not close:
+                mx, my = (cx + PAD_X) / 2, (cy + PAD_Y) / 2
+                spread = max(math.hypot(x - mx, y - my) for x, y in flying + [(PAD_X, PAD_Y)])
+                look(mx, my, max(120.0, spread * 1.8), heading if heading is not None else 90.0, 35.0)
+        time.sleep(2.0)
+
+
 def debris_placed():
     r = subprocess.run(['gz', 'model', '--list'], capture_output=True, text=True, timeout=20)
     return sum(1 for ln in r.stdout.splitlines() if 'resqmesh_debris_' in ln)
@@ -105,3 +163,7 @@ if __name__ == '__main__':
         look(*map(float, args[:5]))
     elif cmd == 'camp':
         camp()
+    elif cmd == 'landing':
+        landing()
+    elif cmd == 'pads':
+        pads()
