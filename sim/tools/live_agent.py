@@ -2,7 +2,7 @@
 
 Run on the Windows machine that has the simulation installed:  python sim/tools/live_agent.py
 Then open http://127.0.0.1:8765 (or the deployed site) and press LIVE.
-  GET  /status            {ok, wsl, sim_ready, running, swarm_ready}
+  GET  /status            {ok, wsl, sim_ready, running, swarm_ready, autorun}  (never starts Ubuntu by itself)
   POST /start             sync this checkout into WSL and open the camp (Gazebo + swarm + base)
   POST /trigger           the landslide            body: {"seed": 19}
   POST /damage            hit a drone              body: {"drone": "scout_1"}
@@ -43,7 +43,27 @@ def wsl(cmd, wait=True, timeout=20):
         return 1, ''
 
 
+def distro_running():
+    """Is Ubuntu up? Asking `wsl -l --running` does not start it, unlike running any command inside it."""
+    try:
+        r = subprocess.run(['wsl', '-l', '--running', '-q'], stdin=subprocess.DEVNULL, capture_output=True, timeout=10,
+                           creationflags=NO_WINDOW)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    text = r.stdout.decode('utf-16-le', 'ignore') if b'\x00' in r.stdout else r.stdout.decode('utf-8', 'ignore')
+    return any(ln.strip().strip('\x00') == DISTRO for ln in text.splitlines())
+
+
+LAST = {'sim_ready': True, 'autorun': None}  # what the last look inside Ubuntu found
+
+
 def status():
+    # The site polls this every few seconds; looking inside a stopped Ubuntu would boot it and keep it running, so
+    # while it is stopped (nothing can be running) answer from the last look instead.
+    if not distro_running():
+        auto = dict(LAST['autorun'], active=False) if LAST['autorun'] else None
+        return {'ok': True, 'wsl': True, 'sim_ready': LAST['sim_ready'], 'running': False, 'swarm_ready': False,
+                'autorun': auto}
     # [m]/[n] keep pgrep from matching this very command line
     code, out = wsl('test -d ~/resqmesh/sim/ros2_ws/install/resqmesh_mission && echo installed; '
                     'pgrep -f "gz si[m] -" >/dev/null && echo running && test -f ~/resqmesh/run/ready && echo swarm; '
@@ -59,6 +79,8 @@ def status():
                 pass
     if auto is not None:
         auto['active'] = 'autorun' in lines
+    if code == 0 or out:
+        LAST['sim_ready'], LAST['autorun'] = 'installed' in lines, auto
     return {'ok': True, 'wsl': code == 0 or bool(out), 'sim_ready': 'installed' in lines, 'running': 'running' in lines,
             'swarm_ready': 'swarm' in lines, 'autorun': auto}
 
