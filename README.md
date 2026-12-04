@@ -5,8 +5,7 @@
 </p>
 
 <p align="center">
-  Team Apex · Hack-Orbital 2026 (Conscientia, IIST Thiruvananthapuram) · Problem statement S.3: Decentralized Drone
-  Swarm for Post-Disaster Search &amp; Rescue and Ad-Hoc Mesh Relays
+  ProximaDynamics · Decentralized Drone Swarm for Post-Disaster Search &amp; Rescue and Ad-Hoc Mesh Relays
 </p>
 
 <p align="center">
@@ -50,7 +49,7 @@
 11. [Repository map](#11-repository-map)
 12. [Running it yourself](#12-running-it-yourself)
 13. [Roadmap](#13-roadmap)
-14. [Author](#author)
+14. [Team](#team)
 
 ---
 
@@ -104,7 +103,7 @@ in Autodesk Fusion, built on the team's own frame.
 | Count | 2 + 2 reserve | 2 | 1 |
 
 The full component list, CAD checks and physical parameters are in [`sim/README.md`](sim/README.md). Hardware
-parts are design choices for now; real masses and thrust come after the hackathon.
+parts are design choices for now; real masses and thrust come once the hardware is built.
 
 ## 4. How a mission runs
 
@@ -294,10 +293,12 @@ cd sim/ros2_ws/src/resqmesh_mission && python test/test_triangulate.py && python
 - Test the mesh on real radios in hilly terrain.
 - Scale beyond one sector and to other disasters: floods, earthquakes, collapsed buildings.
 
-## Author
+## Team
 
-Repository maintained by **Aadithya G** - [@aadithya5675-collab](https://github.com/aadithya5675-collab)
+**ProximaDynamics**
+
+Based on the original ResQMesh repository by **Aadithya G** - [@aadithya5675-collab](https://github.com/aadithya5675-collab)
 
 ---
 
-<p align="center">Team Apex · Hack-Orbital 2026</p>
+<p align="center">ProximaDynamics</p>
